@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .config import Settings
+from .repository import Postgres
 from .database import available, connect
 
 
@@ -22,6 +23,7 @@ def create_app(settings=None):
         pool = connect(settings or Settings.load())
         try:
             api.state.pool = pool
+            api.state.store = Postgres(pool)
             yield
         finally:
             pool.close()
