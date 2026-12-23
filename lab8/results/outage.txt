@@ -1,0 +1,6 @@
+P9 GET /api/v1/books
+  HTTP 500 INTERNAL_ERROR Internal server error
+  requestId a8789254-a739-4bdd-bf42-2930a51e5415
+app-1  | psycopg_pool.PoolTimeout: couldn't get a connection after 2.00 sec
+app-1  | psycopg_pool.PoolTimeout: couldn't get a connection after 2.00 sec
+app-1  | INFO:     requestId=a8789254-a739-4bdd-bf42-2930a51e5415 status=500

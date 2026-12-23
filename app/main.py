@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from .controller import router
 from .service import Library
-from .errors import install
+from .handling import Error, install, customize_schema
 from .config import Settings
 from .repository import Postgres
 from .database import available, connect
@@ -43,7 +43,9 @@ def create_app(settings=None):
         return Health(status="UP", db="UP")
 
     install(api)
-    api.include_router(router)
+    replies = {status: {"model": Error} for status in (400, 404, 409, 500)}
+    api.include_router(router, responses=replies)
+    customize_schema(api)
     return api
 
 

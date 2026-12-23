@@ -1,0 +1,30 @@
+P1 POST /api/v1/books
+  HTTP 400 VALIDATION_ERROR Request validation failed
+  fields: isbn, title, publicationYear
+  requestId 5bb19875-bb70-410b-a132-46d863b00032
+P2 POST /api/v1/books
+  HTTP 400 VALIDATION_ERROR Request validation failed
+  fields: body
+  requestId 285949a7-0ca1-4557-bb61-4a298e9ae677
+P3 POST /api/v1/books
+  HTTP 400 MALFORMED_JSON Request validation failed
+  fields: role
+  requestId 3c18a7d4-fc92-4fec-84ce-c76ec95b897a
+P4 POST /api/v1/books
+  HTTP 400 MALFORMED_JSON Request validation failed
+  fields: 8
+  requestId 366b70ee-25ee-46fb-badc-0b7cc614c6de
+P5 GET /api/v1/books?limit=1000
+  HTTP 400 VALIDATION_ERROR Request validation failed
+  fields: limit
+  requestId 1d2bfc98-b0c2-4384-a47e-37e1a56dc451
+P6 GET /api/v1/books/abc
+  HTTP 400 VALIDATION_ERROR Request validation failed
+  fields: bookId
+  requestId 3d9e312e-de72-4525-aef5-1e1b0f1081d8
+P7 POST /api/v1/reservations
+  HTTP 400 INVALID_INPUT Бронь действует от 1 до 48 часов
+  requestId c8f2662c-698e-44f0-8e6b-0ec4a6917fa5
+P8 GET /api/v1/books/269b3ef4-5b04-4bd7-b22a-ce1dd51f15a6
+  HTTP 404 NOT_FOUND Запись не найдена
+  requestId de530beb-ec53-4b97-9833-95d7583faf98

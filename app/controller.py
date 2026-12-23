@@ -1,7 +1,7 @@
 """Контроллеры отвечают за HTTP, правила обслуживания находятся в Library."""
 from uuid import UUID
 
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, Query, Request, Response
 
 from . import dto
 
@@ -25,13 +25,13 @@ def author(data: dto.Name, request: Request, response: Response):
 
 
 @router.post("/genres", status_code=201, response_model=dto.Ref)
-def genre(data: dto.Name, request: Request, response: Response):
+def genre(data: dto.GenreName, request: Request, response: Response):
     return created(response, "genres", request.app.state.service.reference("genres", data.name))
 
 
 @router.get("/books", response_model=dto.Page)
-def books(request: Request, limit: int = 20, offset: int = 0, q: str = "",
-          genre: str | None = None, available: bool = False):
+def books(request: Request, limit: int = Query(20, ge=1, le=100), offset: int = Query(0, ge=0),
+          q: str = Query("", max_length=120), genre: str | None = Query(None, max_length=80), available: bool = False):
     return request.app.state.service.search(limit, offset, q, genre, available)
 
 

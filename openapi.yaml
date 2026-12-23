@@ -14,12 +14,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Health'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
         '503':
           description: Service Unavailable
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Health'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /health:
     get:
       summary: Health
@@ -31,12 +41,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Health'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
         '503':
           description: Service Unavailable
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Health'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/references:
     get:
       summary: Directory
@@ -48,6 +68,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/References'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/authors:
     post:
       summary: Author
@@ -65,12 +134,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Ref'
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
+          description: Bad Request
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/genres:
     post:
       summary: Genre
@@ -79,7 +191,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Name'
+              $ref: '#/components/schemas/GenreName'
         required: true
       responses:
         '201':
@@ -88,12 +200,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Ref'
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
+          description: Bad Request
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/books:
     get:
       summary: Books
@@ -104,6 +259,8 @@ paths:
         required: false
         schema:
           type: integer
+          maximum: 100
+          minimum: 1
           default: 20
           title: Limit
       - name: offset
@@ -111,6 +268,7 @@ paths:
         required: false
         schema:
           type: integer
+          minimum: 0
           default: 0
           title: Offset
       - name: q
@@ -118,6 +276,7 @@ paths:
         required: false
         schema:
           type: string
+          maxLength: 120
           default: ''
           title: Q
       - name: genre
@@ -126,6 +285,7 @@ paths:
         schema:
           anyOf:
           - type: string
+            maxLength: 80
           - type: 'null'
           title: Genre
       - name: available
@@ -142,12 +302,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Page'
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          description: Bad Request
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
     post:
       summary: Add Book
       operationId: add_book_api_v1_books_post
@@ -164,12 +367,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BookOut'
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          description: Bad Request
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/books/{bookId}:
     get:
       summary: Book
@@ -189,12 +435,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BookOut'
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          description: Bad Request
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
     put:
       summary: Edit Book
       operationId: edit_book_api_v1_books__bookId__put
@@ -219,12 +508,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BookOut'
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          description: Bad Request
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
     delete:
       summary: Delete Book
       operationId: delete_book_api_v1_books__bookId__delete
@@ -239,12 +571,55 @@ paths:
       responses:
         '204':
           description: Successful Response
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          description: Bad Request
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/reservations:
     post:
       summary: Reserve
@@ -262,12 +637,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ReservationOut'
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
+          description: Bad Request
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/reservations/{reservationId}:
     get:
       summary: Reservation
@@ -287,12 +705,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ReservationOut'
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          description: Bad Request
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
     delete:
       summary: Remove Reservation
       operationId: remove_reservation_api_v1_reservations__reservationId__delete
@@ -307,12 +768,55 @@ paths:
       responses:
         '204':
           description: Successful Response
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          description: Bad Request
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/reservations/{reservationId}/cancel:
     post:
       summary: Cancel
@@ -332,12 +836,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ReservationOut'
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          description: Bad Request
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/me/reservations:
     get:
       summary: Reservations
@@ -360,12 +907,55 @@ paths:
                 items:
                   $ref: '#/components/schemas/ReservationOut'
                 title: Response Reservations Api V1 Me Reservations Get
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          description: Bad Request
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/loans:
     post:
       summary: Issue
@@ -383,12 +973,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/LoanOut'
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
+          description: Bad Request
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/me/loans:
     get:
       summary: Loans
@@ -411,12 +1044,55 @@ paths:
                 items:
                   $ref: '#/components/schemas/LoanOut'
                 title: Response Loans Api V1 Me Loans Get
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          description: Bad Request
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/loans/{loanId}/return:
     post:
       summary: Give Back
@@ -443,12 +1119,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/LoanOut'
-        '422':
-          description: Validation Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error'
+          description: Bad Request
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/fines:
     get:
       summary: Fines
@@ -463,6 +1182,55 @@ paths:
                   $ref: '#/components/schemas/FineOut'
                 type: array
                 title: Response Fines Api V1 Fines Get
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
 components:
   schemas:
     BookOut:
@@ -525,18 +1293,26 @@ components:
       properties:
         isbn:
           type: string
+          maxLength: 17
+          minLength: 10
+          pattern: ^[0-9][0-9 -]{8,15}[0-9X]$
           title: Isbn
         title:
           type: string
+          maxLength: 300
+          minLength: 1
           title: Title
         publicationYear:
           anyOf:
           - type: integer
+            maximum: 2100.0
+            minimum: 1450.0
           - type: 'null'
           title: Publicationyear
         description:
           anyOf:
           - type: string
+            maxLength: 5000
           - type: 'null'
           title: Description
         authorIds:
@@ -544,16 +1320,23 @@ components:
             type: string
             format: uuid
           type: array
+          maxItems: 50
+          minItems: 1
           title: Authorids
         genreIds:
           items:
             type: string
             format: uuid
           type: array
+          maxItems: 50
+          minItems: 1
           title: Genreids
         inventoryCode:
           type: string
+          maxLength: 32
+          minLength: 1
           title: Inventorycode
+      additionalProperties: false
       type: object
       required:
       - isbn
@@ -580,6 +1363,27 @@ components:
       - inventoryCode
       - status
       title: CopyOut
+    Detail:
+      properties:
+        field:
+          type: string
+          title: Field
+        issue:
+          type: string
+          title: Issue
+      type: object
+      required:
+      - field
+      - issue
+      title: Detail
+    Error:
+      properties:
+        error:
+          $ref: '#/components/schemas/Problem'
+      type: object
+      required:
+      - error
+      title: Error
     FineOut:
       properties:
         id:
@@ -620,6 +1424,18 @@ components:
       - createdAt
       - paidAt
       title: FineOut
+    GenreName:
+      properties:
+        name:
+          type: string
+          maxLength: 80
+          minLength: 1
+          title: Name
+      additionalProperties: false
+      type: object
+      required:
+      - name
+      title: GenreName
     HTTPValidationError:
       properties:
         detail:
@@ -664,6 +1480,7 @@ components:
             format: uuid
           - type: 'null'
           title: Reservationid
+      additionalProperties: false
       type: object
       required:
       - readerId
@@ -720,7 +1537,10 @@ components:
       properties:
         name:
           type: string
+          maxLength: 160
+          minLength: 1
           title: Name
+      additionalProperties: false
       type: object
       required:
       - name
@@ -748,6 +1568,34 @@ components:
       - limit
       - offset
       title: Page
+    Problem:
+      properties:
+        code:
+          type: string
+          title: Code
+        message:
+          type: string
+          title: Message
+        details:
+          items:
+            $ref: '#/components/schemas/Detail'
+          type: array
+          title: Details
+        requestId:
+          type: string
+          title: Requestid
+        timestamp:
+          type: string
+          format: date-time
+          title: Timestamp
+      type: object
+      required:
+      - code
+      - message
+      - details
+      - requestId
+      - timestamp
+      title: Problem
     Ref:
       properties:
         name:
@@ -825,8 +1673,11 @@ components:
           title: Copyid
         hours:
           type: integer
+          maximum: 8760.0
+          minimum: 1.0
           title: Hours
           default: 48
+      additionalProperties: false
       type: object
       required:
       - readerId

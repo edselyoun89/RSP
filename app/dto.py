@@ -2,7 +2,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pydantic.alias_generators import to_camel
 
 
@@ -11,11 +11,21 @@ class DTO(BaseModel):
                               from_attributes=True)
 
 
-class Name(DTO):
+class Input(DTO):
+    model_config = ConfigDict(extra="forbid", validate_by_name=False, validate_by_alias=True,
+                              str_strip_whitespace=True)
+
+
+class Name(Input):
+    name: str = Field(min_length=1, max_length=160)
+
+
+class GenreName(Input):
+    name: str = Field(min_length=1, max_length=80)
+
+
+class Ref(DTO):
     name: str
-
-
-class Ref(Name):
     id: UUID
 
 
@@ -24,14 +34,24 @@ class References(DTO):
     genres: list[Ref]
 
 
-class BookWrite(DTO):
-    isbn: str
-    title: str
-    publication_year: int | None = None
-    description: str | None = None
-    author_ids: list[UUID]
-    genre_ids: list[UUID]
-    inventory_code: str
+class BookWrite(Input):
+    isbn: str = Field(min_length=10, max_length=17, pattern=r"^[0-9][0-9 -]{8,15}[0-9X]$")
+    title: str = Field(min_length=1, max_length=300)
+    publication_year: int | None = Field(default=None, ge=1450, le=2100, strict=True)
+    description: str | None = Field(default=None, max_length=5000)
+    author_ids: list[UUID] = Field(min_length=1, max_length=50)
+    genre_ids: list[UUID] = Field(min_length=1, max_length=50)
+    inventory_code: str = Field(min_length=1, max_length=32)
+
+    @model_validator(mode="after")
+    def different_identifiers(self):
+        # ISBN описывает издание, инвентарный код — отдельный экземпляр.
+        isbn = self.isbn.replace("-", "").replace(" ", "")
+        if len(isbn) not in (10, 13):
+            raise ValueError("ISBN должен содержать 10 или 13 знаков")
+        if self.inventory_code.replace("-", "").replace(" ", "") == isbn:
+            raise ValueError("Инвентарный код не должен совпадать с ISBN")
+        return self
 
 
 class CopyOut(DTO):
@@ -60,10 +80,10 @@ class Page(DTO):
     offset: int
 
 
-class Reserve(DTO):
+class Reserve(Input):
     reader_id: UUID
     copy_id: UUID
-    hours: int = 48
+    hours: int = Field(default=48, ge=1, le=8760, strict=True)
 
 
 class ReservationOut(DTO):
@@ -75,7 +95,7 @@ class ReservationOut(DTO):
     expires_at: datetime
 
 
-class Issue(DTO):
+class Issue(Input):
     reader_id: UUID
     copy_id: UUID
     reservation_id: UUID | None = None
