@@ -1,18 +1,18 @@
-"""Приёмка запущенного API на этапе lab7 (до добавления JWT)."""
+"""Приёмка ЛР7 на итоговом API с ролями читателя и библиотекаря."""
 from uuid import uuid4
 
-import httpx
-import psycopg
+from tests.helpers import PREFIX, demo_client, register
 from app.config import Settings
 
 
 def main():
     uid = uuid4().hex[:8]
-    with psycopg.connect(**Settings.load().connection) as db:
-        row = db.execute("""INSERT INTO users(full_name,email,password_hash)
-                         VALUES ('Demo',%s,'disabled') RETURNING id""", (uid + "@example.org",))
-        reader = str(row.fetchone()[0])
-    with httpx.Client(base_url="http://127.0.0.1:8080/api/v1/", trust_env=False) as api:
+    settings = Settings.load()
+    with demo_client() as api:
+        _, admin = register(api, settings, admin=True)
+        _, reader = register(api, settings)
+        api.base_url = str(api.base_url).rstrip("/") + PREFIX + "/"
+        api.headers.update(admin)
         author = api.post("authors", json={"name": "Author " + uid}).raise_for_status().json()
         genre = api.post("genres", json={"name": "Genre " + uid}).raise_for_status().json()
         book = dict(isbn="978" + str(int(uid, 16)).zfill(10), title="Library",
@@ -33,7 +33,8 @@ def main():
         response = api.get("books/" + str(uuid4()))
         assert response.status_code == 404
         print("P4 GET missing book", response.status_code)
-        data = {"copyId": item["copies"][0]["id"], "readerId": reader}
+        api.headers.update(reader)
+        data = {"copyId": item["copies"][0]["id"]}
         response = api.post("reservations", json=data)
         assert response.status_code == 201
         key = response.json()["id"]
@@ -42,11 +43,12 @@ def main():
         for n, hours, expected in [(6, 49, 400), (7, 48, 409)]:
             response = api.post("reservations", json={**data, "hours": hours})
             assert response.status_code == expected
-            print(f"P{n} POST /reservations hours={hours}", expected, response.json()["code"])
+            print(f"P{n} POST /reservations hours={hours}", expected, response.json()["error"]["code"])
         for expected in [200, 409]:
             response = api.post("reservations/" + key + "/cancel")
             assert response.status_code == expected
             print("P8 POST /reservations/{id}/cancel", response.status_code)
+        api.headers.update(admin)
         free = {**book, "isbn": "979" + book["isbn"][3:], "inventoryCode": uid + "B"}
         key = api.post("books", json=free).raise_for_status().json()["id"]
         response = api.delete("books/" + key)

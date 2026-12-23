@@ -1,0 +1,17 @@
+$ docker compose -p rspverify down -v
+ Volume rspverify_pgdata  Removed
+$ docker compose -p rspverify up --build -d
+ Volume rspverify_pgdata  Created
+ Container rspverify-db-1  Started
+ Container rspverify-db-1  Healthy
+ Container rspverify-migrate-1  Started
+ Container rspverify-db-1  Healthy
+ Container rspverify-migrate-1  Exited
+ Container rspverify-app-1  Started
+$ docker compose -p rspverify ps -a  (name, status)
+NAME STATUS
+rspverify-app-1 Up 16 seconds (healthy)
+rspverify-db-1 Up 20 seconds (healthy)
+rspverify-migrate-1 Exited (0) 16 seconds ago
+$ docker compose -p rspverify logs migrate
+migrate-1  | Applied 000001_init_schema

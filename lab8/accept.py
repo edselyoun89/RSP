@@ -1,8 +1,9 @@
-"""Приёмочные проверки для тега lab8. В режиме outage БД должна быть остановлена."""
+"""Приёмочные проверки ЛР8 на итоговом API. В режиме outage БД должна быть остановлена."""
 import sys
 from uuid import uuid4
 
-import httpx
+from app.config import Settings
+from tests.helpers import PREFIX, demo_client, register
 
 
 def check(number, response, status, code):
@@ -17,7 +18,13 @@ def check(number, response, status, code):
 
 
 if __name__ == "__main__":
-    with httpx.Client(base_url="http://127.0.0.1:8080/api/v1/", trust_env=False, timeout=8) as api:
+    settings = Settings.load()
+    with demo_client() as api:
+        if "outage" not in sys.argv:
+            _, admin = register(api, settings, admin=True)
+            _, reader = register(api, settings)
+            api.headers.update(admin)
+        api.base_url = str(api.base_url).rstrip("/") + PREFIX + "/"
         if "outage" in sys.argv:
             check(9, api.get("books"), 500, "INTERNAL_ERROR")
         else:
@@ -32,6 +39,6 @@ if __name__ == "__main__":
                   400, "MALFORMED_JSON")
             check(5, api.get("books?limit=1000"), 400, "VALIDATION_ERROR")
             check(6, api.get("books/abc"), 400, "VALIDATION_ERROR")
-            check(7, api.post("reservations", json={"readerId": uid, "copyId": uid, "hours": 49}),
+            check(7, api.post("reservations", headers=reader, json={"copyId": uid, "hours": 49}),
                   400, "INVALID_INPUT")
             check(8, api.get("books/" + uid), 404, "NOT_FOUND")

@@ -24,12 +24,13 @@ class Health(BaseModel):
 def create_app(settings=None):
     @asynccontextmanager
     async def lifespan(api):
+        tokens = TokenSettings.load()
         pool = connect(settings or Settings.load())
         try:
             api.state.pool = pool
             api.state.store = Postgres(pool)
             api.state.service = Library(api.state.store)
-            api.state.auth = AuthService(api.state.store, TokenSettings.load())
+            api.state.auth = AuthService(api.state.store, tokens)
             yield
         finally:
             pool.close()

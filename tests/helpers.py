@@ -1,10 +1,18 @@
 """Новые тестовые пользователи, одноразовые пароли и отдельный ISBN."""
+import os
 from secrets import token_hex
 from uuid import uuid4
 
 import psycopg
+import httpx
 
 PREFIX = "/api/v1"
+
+
+def demo_client():
+    """Для ручной приёмки на локальной учебной базе после Settings.load()."""
+    port = int(os.getenv("HTTP_PORT", "8080"))
+    return httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False, timeout=8)
 
 
 def credentials():

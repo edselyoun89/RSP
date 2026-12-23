@@ -1,5 +1,7 @@
 """Единая граница HTTP. Не включаем сырые входные данные в ответ и журнал."""
+import json
 import logging
+from time import perf_counter
 from datetime import datetime, timezone
 from uuid import uuid4
 
@@ -41,13 +43,20 @@ def install(api):
     @api.middleware("http")
     async def identify(request, call_next):
         request.state.request_id = str(uuid4())
+        start = perf_counter()
         try:
             response = await call_next(request)
         except Exception:
             log.exception("requestId=%s unhandled failure", request.state.request_id)
             response = failure(request, 500, "INTERNAL_ERROR", "Internal server error")
         response.headers["X-Request-ID"] = request.state.request_id
-        log.info("requestId=%s status=%s", request.state.request_id, response.status_code)
+        # Параметры запроса, заголовки и тело в журнал не передаются.
+        route = request.scope.get("route")
+        log.info(json.dumps({
+            "requestId": request.state.request_id, "method": request.method,
+            "path": route.path if route else "<unknown>", "status": response.status_code,
+            "durationMs": round((perf_counter() - start) * 1000, 2),
+        }, separators=(",", ":")))
         return response
 
     @api.exception_handler(DomainError)
@@ -84,10 +93,15 @@ def customize_schema(api):
 
     def contract():
         doc = original()
+        for name in ("HTTPValidationError", "ValidationError"):
+            doc["components"]["schemas"].pop(name, None)
         for path in doc["paths"].values():
             for operation in path.values():
                 responses = operation["responses"]
                 responses.pop("422", None)
+                if "201" in responses:
+                    responses["201"]["headers"] = {
+                        "Location": {"description": "Адрес нового ресурса", "schema": {"type": "string"}}}
                 for response in responses.values():
                     response.setdefault("headers", {})["X-Request-ID"] = {
                         "description": "Идентификатор запроса", "schema": {"type": "string"}}

@@ -1,6 +1,6 @@
 """Связи книги с авторами, жанрами и физическими экземплярами."""
 from psycopg.rows import dict_row
-from .domain import Card
+from .domain import Card, ErrNotFound
 
 
 class PgCatalog:
@@ -15,6 +15,15 @@ class PgCatalog:
         }
         with self.db.cursor(row_factory=dict_row) as cur:
             return cur.execute(statements[kind], (value,)).fetchone()
+
+    def reference_by_id(self, kind, key):
+        statements = {"authors": "SELECT id,full_name AS name FROM authors WHERE id=%s",
+                      "genres": "SELECT id,name FROM genres WHERE id=%s"}
+        with self.db.cursor(row_factory=dict_row) as cur:
+            row = cur.execute(statements[kind], (key,)).fetchone()
+            if row is None:
+                raise ErrNotFound("Запись справочника не найдена")
+            return row
 
     def references(self):
         with self.db.cursor(row_factory=dict_row) as cur:

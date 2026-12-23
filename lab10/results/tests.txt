@@ -1,0 +1,3 @@
+> python -m pytest -q --tb=short
+................................                                         [100%]
+32 passed in 5.33s

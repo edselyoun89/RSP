@@ -1,7 +1,6 @@
 """Проверка прав на запущенном учебном сервере. Секреты не выводятся."""
-import httpx
 from app.config import Settings
-from tests.helpers import PREFIX, credentials, register, sample
+from tests.helpers import PREFIX, credentials, register, sample, demo_client
 
 
 def check(n, response, expected, label=""):
@@ -14,7 +13,7 @@ def check(n, response, expected, label=""):
 
 def main():
     settings = Settings.load()
-    with httpx.Client(base_url="http://127.0.0.1:8080", trust_env=False) as api:
+    with demo_client() as api:
         creds = credentials()
         data = {"fullName": "Test Reader", **creds}
         url = PREFIX + "/auth/register"

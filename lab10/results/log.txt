@@ -1,0 +1,22 @@
+$ docker compose -p rspverify logs app  |  ...  |  jq .
+{
+  "requestId": "ba936a74-7c1e-42e2-ad36-4a7948b1d157",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "durationMs": 7.32
+}
+{
+  "requestId": "9fae5eed-f184-4ccf-b3f7-1d3d05f68245",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 503,
+  "durationMs": 2001.0
+}
+{
+  "requestId": "2d5b9e81-0e5d-4b7a-9b34-b462a320efc0",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "durationMs": 1.46
+}

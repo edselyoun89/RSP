@@ -22,6 +22,23 @@ class Library:
         with self.store.transaction() as r:
             return r.catalog.reference(kind, name)
 
+    def reference_by_id(self, kind, key):
+        with self.store.transaction() as r:
+            return r.catalog.reference_by_id(kind, key)
+
+    def profile(self, key, actor):
+        if actor.role != "librarian" and actor.id != key:
+            raise ErrForbidden("Это профиль другого читателя")
+        with self.store.transaction() as r:
+            return r.users.get_by_id(key)
+
+    def loan(self, key, actor):
+        with self.store.transaction() as r:
+            item = r.loans.get_by_id(key)
+            if actor.role != "librarian" and item.reader_id != actor.id:
+                raise ErrForbidden("Это выдача другого читателя")
+            return self.loan_info(item, r.loans.amount(key))
+
     def references(self):
         with self.store.transaction() as r:
             return r.catalog.references()

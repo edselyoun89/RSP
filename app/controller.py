@@ -122,3 +122,23 @@ def give_back(loanId: UUID, request: Request, damaged: bool = False):
              responses=PROTECTED, dependencies=[Depends(librarian)])
 def fines(request: Request):
     return request.app.state.service.fines()
+
+
+@router.get("/users/{userId}", response_model=dto.UserOut, responses=PROTECTED)
+def profile(userId: UUID, request: Request, user=Depends(authenticated)):
+    return request.app.state.service.profile(userId, user)
+
+
+@router.get("/authors/{authorId}", response_model=dto.Ref)
+def get_author(authorId: UUID, request: Request):
+    return request.app.state.service.reference_by_id("authors", authorId)
+
+
+@router.get("/genres/{genreId}", response_model=dto.Ref)
+def get_genre(genreId: UUID, request: Request):
+    return request.app.state.service.reference_by_id("genres", genreId)
+
+
+@router.get("/loans/{loanId}", response_model=dto.LoanOut, responses=PROTECTED)
+def loan(loanId: UUID, request: Request, user=Depends(authenticated)):
+    return request.app.state.service.loan(loanId, user)

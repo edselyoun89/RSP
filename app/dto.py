@@ -49,7 +49,7 @@ class BookWrite(Input):
         isbn = self.isbn.replace("-", "").replace(" ", "")
         if len(isbn) not in (10, 13):
             raise ValueError("ISBN должен содержать 10 или 13 знаков")
-        if self.inventory_code.replace("-", "").replace(" ", "") == isbn:
+        if self.inventory_code.replace("-", "").replace(" ", "").upper() == isbn:
             raise ValueError("Инвентарный код не должен совпадать с ISBN")
         return self
 

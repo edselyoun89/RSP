@@ -1,0 +1,14 @@
+$ curl -i -s http://127.0.0.1:8080/api/v1/health
+HTTP/1.1 200 OK
+x-request-id: ba936a74-7c1e-42e2-ad36-4a7948b1d157
+{"status":"UP","db":"UP"}
+$ docker compose -p rspverify stop db
+$ curl -i -s http://127.0.0.1:8080/api/v1/health
+HTTP/1.1 503 Service Unavailable
+x-request-id: 9fae5eed-f184-4ccf-b3f7-1d3d05f68245
+{"status":"DOWN","db":"DOWN"}
+$ docker compose -p rspverify start db
+$ curl -i -s http://127.0.0.1:8080/api/v1/health
+HTTP/1.1 200 OK
+x-request-id: 2d5b9e81-0e5d-4b7a-9b34-b462a320efc0
+{"status":"UP","db":"UP"}
