@@ -62,3 +62,33 @@ class Reservation:
     status: str
     created_at: datetime
     expires_at: datetime
+
+
+@dataclass(frozen=True)
+class Loan:
+    id: UUID
+    reader_id: UUID
+    copy_id: UUID
+    issued_at: datetime
+    due_at: datetime
+    returned_at: datetime | None
+
+
+@dataclass(frozen=True)
+class Card:
+    id: UUID
+    isbn: str
+    title: str
+    publication_year: int | None
+    description: str | None
+    authors: list[str]
+    genres: list[str]
+    copies: list[Copy]
+
+    @property
+    def available_copies(self):
+        return sum(c.status == "available" for c in self.copies)
+
+    @property
+    def total_copies(self):
+        return len(self.copies)

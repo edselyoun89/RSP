@@ -7,6 +7,9 @@ from fastapi import FastAPI, Response
 from typing import Literal
 from pydantic import BaseModel
 
+from .controller import router
+from .service import Library
+from .errors import install
 from .config import Settings
 from .repository import Postgres
 from .database import available, connect
@@ -24,6 +27,7 @@ def create_app(settings=None):
         try:
             api.state.pool = pool
             api.state.store = Postgres(pool)
+            api.state.service = Library(api.state.store)
             yield
         finally:
             pool.close()
@@ -38,6 +42,8 @@ def create_app(settings=None):
             return Health(status="DOWN", db="DOWN")
         return Health(status="UP", db="UP")
 
+    install(api)
+    api.include_router(router)
     return api
 
 

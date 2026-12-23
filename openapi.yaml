@@ -1,0 +1,860 @@
+openapi: 3.1.0
+info:
+  title: Электронная библиотека
+  version: 2.0.0
+paths:
+  /api/v1/health:
+    get:
+      summary: Health
+      operationId: health_api_v1_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /health:
+    get:
+      summary: Health
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /api/v1/references:
+    get:
+      summary: Directory
+      operationId: directory_api_v1_references_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/References'
+  /api/v1/authors:
+    post:
+      summary: Author
+      operationId: author_api_v1_authors_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Name'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ref'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/genres:
+    post:
+      summary: Genre
+      operationId: genre_api_v1_genres_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Name'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ref'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/books:
+    get:
+      summary: Books
+      operationId: books_api_v1_books_get
+      parameters:
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          title: Limit
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 0
+          title: Offset
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Q
+      - name: genre
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Genre
+      - name: available
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+          title: Available
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Page'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      summary: Add Book
+      operationId: add_book_api_v1_books_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookWrite'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/books/{bookId}:
+    get:
+      summary: Book
+      operationId: book_api_v1_books__bookId__get
+      parameters:
+      - name: bookId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Bookid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    put:
+      summary: Edit Book
+      operationId: edit_book_api_v1_books__bookId__put
+      parameters:
+      - name: bookId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Bookid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookWrite'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      summary: Delete Book
+      operationId: delete_book_api_v1_books__bookId__delete
+      parameters:
+      - name: bookId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Bookid
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/reservations:
+    post:
+      summary: Reserve
+      operationId: reserve_api_v1_reservations_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reserve'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/reservations/{reservationId}:
+    get:
+      summary: Reservation
+      operationId: reservation_api_v1_reservations__reservationId__get
+      parameters:
+      - name: reservationId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Reservationid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      summary: Remove Reservation
+      operationId: remove_reservation_api_v1_reservations__reservationId__delete
+      parameters:
+      - name: reservationId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Reservationid
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/reservations/{reservationId}/cancel:
+    post:
+      summary: Cancel
+      operationId: cancel_api_v1_reservations__reservationId__cancel_post
+      parameters:
+      - name: reservationId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Reservationid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/me/reservations:
+    get:
+      summary: Reservations
+      operationId: reservations_api_v1_me_reservations_get
+      parameters:
+      - name: readerId
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Readerid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReservationOut'
+                title: Response Reservations Api V1 Me Reservations Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/loans:
+    post:
+      summary: Issue
+      operationId: issue_api_v1_loans_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Issue'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/me/loans:
+    get:
+      summary: Loans
+      operationId: loans_api_v1_me_loans_get
+      parameters:
+      - name: readerId
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Readerid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LoanOut'
+                title: Response Loans Api V1 Me Loans Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/loans/{loanId}/return:
+    post:
+      summary: Give Back
+      operationId: give_back_api_v1_loans__loanId__return_post
+      parameters:
+      - name: loanId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Loanid
+      - name: damaged
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+          title: Damaged
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/fines:
+    get:
+      summary: Fines
+      operationId: fines_api_v1_fines_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/FineOut'
+                type: array
+                title: Response Fines Api V1 Fines Get
+components:
+  schemas:
+    BookOut:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        isbn:
+          type: string
+          title: Isbn
+        title:
+          type: string
+          title: Title
+        publicationYear:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Publicationyear
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        authors:
+          items:
+            type: string
+          type: array
+          title: Authors
+        genres:
+          items:
+            type: string
+          type: array
+          title: Genres
+        copies:
+          items:
+            $ref: '#/components/schemas/CopyOut'
+          type: array
+          title: Copies
+        availableCopies:
+          type: integer
+          title: Availablecopies
+        totalCopies:
+          type: integer
+          title: Totalcopies
+      type: object
+      required:
+      - id
+      - isbn
+      - title
+      - publicationYear
+      - description
+      - authors
+      - genres
+      - copies
+      - availableCopies
+      - totalCopies
+      title: BookOut
+    BookWrite:
+      properties:
+        isbn:
+          type: string
+          title: Isbn
+        title:
+          type: string
+          title: Title
+        publicationYear:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Publicationyear
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        authorIds:
+          items:
+            type: string
+            format: uuid
+          type: array
+          title: Authorids
+        genreIds:
+          items:
+            type: string
+            format: uuid
+          type: array
+          title: Genreids
+        inventoryCode:
+          type: string
+          title: Inventorycode
+      type: object
+      required:
+      - isbn
+      - title
+      - authorIds
+      - genreIds
+      - inventoryCode
+      title: BookWrite
+    CopyOut:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        inventoryCode:
+          type: string
+          title: Inventorycode
+        status:
+          type: string
+          title: Status
+      type: object
+      required:
+      - id
+      - inventoryCode
+      - status
+      title: CopyOut
+    FineOut:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        readerId:
+          type: string
+          format: uuid
+          title: Readerid
+        loanId:
+          type: string
+          format: uuid
+          title: Loanid
+        amount:
+          type: number
+          title: Amount
+        status:
+          type: string
+          title: Status
+        createdAt:
+          type: string
+          format: date-time
+          title: Createdat
+        paidAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Paidat
+      type: object
+      required:
+      - id
+      - readerId
+      - loanId
+      - amount
+      - status
+      - createdAt
+      - paidAt
+      title: FineOut
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    Health:
+      properties:
+        status:
+          type: string
+          enum:
+          - UP
+          - DOWN
+          title: Status
+        db:
+          type: string
+          enum:
+          - UP
+          - DOWN
+          title: Db
+      type: object
+      required:
+      - status
+      - db
+      title: Health
+    Issue:
+      properties:
+        readerId:
+          type: string
+          format: uuid
+          title: Readerid
+        copyId:
+          type: string
+          format: uuid
+          title: Copyid
+        reservationId:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Reservationid
+      type: object
+      required:
+      - readerId
+      - copyId
+      title: Issue
+    LoanOut:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        readerId:
+          type: string
+          format: uuid
+          title: Readerid
+        copyId:
+          type: string
+          format: uuid
+          title: Copyid
+        status:
+          type: string
+          title: Status
+        issuedAt:
+          type: string
+          format: date-time
+          title: Issuedat
+        dueAt:
+          type: string
+          format: date-time
+          title: Dueat
+        returnedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Returnedat
+        fineAmount:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Fineamount
+      type: object
+      required:
+      - id
+      - readerId
+      - copyId
+      - status
+      - issuedAt
+      - dueAt
+      - returnedAt
+      - fineAmount
+      title: LoanOut
+    Name:
+      properties:
+        name:
+          type: string
+          title: Name
+      type: object
+      required:
+      - name
+      title: Name
+    Page:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/BookOut'
+          type: array
+          title: Items
+        total:
+          type: integer
+          title: Total
+        limit:
+          type: integer
+          title: Limit
+        offset:
+          type: integer
+          title: Offset
+      type: object
+      required:
+      - items
+      - total
+      - limit
+      - offset
+      title: Page
+    Ref:
+      properties:
+        name:
+          type: string
+          title: Name
+        id:
+          type: string
+          format: uuid
+          title: Id
+      type: object
+      required:
+      - name
+      - id
+      title: Ref
+    References:
+      properties:
+        authors:
+          items:
+            $ref: '#/components/schemas/Ref'
+          type: array
+          title: Authors
+        genres:
+          items:
+            $ref: '#/components/schemas/Ref'
+          type: array
+          title: Genres
+      type: object
+      required:
+      - authors
+      - genres
+      title: References
+    ReservationOut:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        copyId:
+          type: string
+          format: uuid
+          title: Copyid
+        readerId:
+          type: string
+          format: uuid
+          title: Readerid
+        status:
+          type: string
+          title: Status
+        createdAt:
+          type: string
+          format: date-time
+          title: Createdat
+        expiresAt:
+          type: string
+          format: date-time
+          title: Expiresat
+      type: object
+      required:
+      - id
+      - copyId
+      - readerId
+      - status
+      - createdAt
+      - expiresAt
+      title: ReservationOut
+    Reserve:
+      properties:
+        readerId:
+          type: string
+          format: uuid
+          title: Readerid
+        copyId:
+          type: string
+          format: uuid
+          title: Copyid
+        hours:
+          type: integer
+          title: Hours
+          default: 48
+      type: object
+      required:
+      - readerId
+      - copyId
+      title: Reserve
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError

@@ -1,0 +1,11 @@
+P1 POST /books 201 Location /api/v1/books/db0fcb44-5b67-4e32-9e13-baee1086c984
+   id db0fcb44-5b67-4e32-9e13-baee1086c984 title Library
+P2 GET /books?limit=2 200 count 2
+P3 PUT /books/{id} 200 Library II
+P4 GET missing book 404
+P5 POST /reservations 201 active
+P6 POST /reservations hours=49 400 INVALID_INPUT
+P7 POST /reservations hours=48 409 CONFLICT
+P8 POST /reservations/{id}/cancel 200
+P8 POST /reservations/{id}/cancel 409
+P9 DELETE unused book 204 bytes 0
