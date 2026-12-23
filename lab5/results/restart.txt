@@ -1,0 +1,27 @@
+  name
+--------
+ RSP-18
+(1 row)
+INSERT 0 1
+$ curl /health
+{"status":"UP","db":"UP"}  HTTP 200
+After docker compose stop db
+{"status":"DOWN","db":"DOWN"}  HTTP 503
+PostgreSQL restarted
+{"status":"UP","db":"UP"}  HTTP 200
+                  id                  |  name
+--------------------------------------+--------
+ 7b42e911-45d8-40a2-8f44-31529b86236e | RSP-18
+(1 row)
+Migration cycle on separate database rollback_lab5
+Applied 000001_init_schema
+Rolled back 000001_init_schema
+ books_removed
+---------------
+ t
+(1 row)
+Applied 000001_init_schema
+ version | to_regclass
+---------+-------------
+       1 | books
+(1 row)

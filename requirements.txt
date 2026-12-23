@@ -1,0 +1,7 @@
+fastapi==0.129.2
+uvicorn==0.40.0
+psycopg[binary,pool]==3.3.10
+psycopg-pool==3.3.4
+pydantic[email]==2.12.5
+python-dotenv==1.2.4
+PyYAML==6.0.5

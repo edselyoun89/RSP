@@ -1,0 +1,26 @@
+$ docker compose ps -a
+NAME            IMAGE                STATUS
+rsp-app-1       rsp-app              Up 53 seconds (healthy)
+rsp-db-1        postgres:16-alpine   Up About a minute (healthy)
+rsp-migrate-1   rsp-migrate          Exited (0) 53 seconds ago
+$ psql   \dt   |   SELECT version FROM schema_migrations;
+              List of relations
+ Schema |       Name        | Type  |  Owner
+--------+-------------------+-------+---------
+ public | authors           | table | library
+ public | book_authors      | table | library
+ public | book_copies       | table | library
+ public | book_genres       | table | library
+ public | books             | table | library
+ public | fines             | table | library
+ public | genres            | table | library
+ public | loans             | table | library
+ public | reservations      | table | library
+ public | schema_migrations | table | library
+ public | users             | table | library
+(11 rows)
+
+ version
+---------
+       1
+(1 row)
