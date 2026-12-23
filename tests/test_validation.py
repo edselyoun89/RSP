@@ -4,11 +4,14 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import create_app
+from .helpers import register
 
 
 @pytest.fixture
 def client(settings):
     with TestClient(create_app(settings)) as api:
+        _, headers = register(api, settings, admin=True)
+        api.headers.update(headers)
         yield api
 
 

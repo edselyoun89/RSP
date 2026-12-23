@@ -35,3 +35,12 @@ def store(settings):
         yield Postgres(pool)
     finally:
         pool.close()
+
+
+@pytest.fixture(scope="session")
+def api(settings):
+    from fastapi.testclient import TestClient
+    from app.main import create_app
+
+    with TestClient(create_app(settings)) as client:
+        yield client

@@ -53,7 +53,10 @@ def install(api):
     @api.exception_handler(DomainError)
     async def business(request, exc):
         status, code = CODES[type(exc)]
-        return failure(request, status, code, str(exc))
+        response = failure(request, status, code, str(exc))
+        if status == 401:
+            response.headers["WWW-Authenticate"] = "Bearer"
+        return response
 
     @api.exception_handler(RequestValidationError)
     async def validation(request, exc):

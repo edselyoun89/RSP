@@ -57,6 +57,149 @@ paths:
               description: Идентификатор запроса
               schema:
                 type: string
+  /api/v1/auth/register:
+    post:
+      summary: Register
+      operationId: register_api_v1_auth_register_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOut'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+  /api/v1/auth/login:
+    post:
+      summary: Login
+      operationId: login_api_v1_auth_login_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/references:
     get:
       summary: Directory
@@ -183,6 +326,30 @@ paths:
               description: Идентификатор запроса
               schema:
                 type: string
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+      security:
+      - bearerAuth: []
   /api/v1/genres:
     post:
       summary: Genre
@@ -249,6 +416,30 @@ paths:
               description: Идентификатор запроса
               schema:
                 type: string
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+      security:
+      - bearerAuth: []
   /api/v1/books:
     get:
       summary: Books
@@ -354,6 +545,8 @@ paths:
     post:
       summary: Add Book
       operationId: add_book_api_v1_books_post
+      security:
+      - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -411,6 +604,28 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Forbidden
           headers:
             X-Request-ID:
               description: Идентификатор запроса
@@ -487,6 +702,8 @@ paths:
     put:
       summary: Edit Book
       operationId: edit_book_api_v1_books__bookId__put
+      security:
+      - bearerAuth: []
       parameters:
       - name: bookId
         in: path
@@ -557,9 +774,33 @@ paths:
               description: Идентификатор запроса
               schema:
                 type: string
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Forbidden
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
     delete:
       summary: Delete Book
       operationId: delete_book_api_v1_books__bookId__delete
+      security:
+      - bearerAuth: []
       parameters:
       - name: bookId
         in: path
@@ -615,6 +856,28 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Internal Server Error
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Forbidden
           headers:
             X-Request-ID:
               description: Идентификатор запроса
@@ -686,10 +949,36 @@ paths:
               description: Идентификатор запроса
               schema:
                 type: string
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+      security:
+      - bearerAuth: []
   /api/v1/reservations/{reservationId}:
     get:
       summary: Reservation
       operationId: reservation_api_v1_reservations__reservationId__get
+      security:
+      - bearerAuth: []
       parameters:
       - name: reservationId
         in: path
@@ -754,9 +1043,33 @@ paths:
               description: Идентификатор запроса
               schema:
                 type: string
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Forbidden
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
     delete:
       summary: Remove Reservation
       operationId: remove_reservation_api_v1_reservations__reservationId__delete
+      security:
+      - bearerAuth: []
       parameters:
       - name: reservationId
         in: path
@@ -817,10 +1130,34 @@ paths:
               description: Идентификатор запроса
               schema:
                 type: string
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Forbidden
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/reservations/{reservationId}/cancel:
     post:
       summary: Cancel
       operationId: cancel_api_v1_reservations__reservationId__cancel_post
+      security:
+      - bearerAuth: []
       parameters:
       - name: reservationId
         in: path
@@ -885,27 +1222,41 @@ paths:
               description: Идентификатор запроса
               schema:
                 type: string
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Forbidden
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/me/reservations:
     get:
       summary: Reservations
       operationId: reservations_api_v1_me_reservations_get
-      parameters:
-      - name: readerId
-        in: query
-        required: true
-        schema:
-          type: string
-          format: uuid
-          title: Readerid
       responses:
         '200':
           description: Successful Response
           content:
             application/json:
               schema:
-                type: array
                 items:
                   $ref: '#/components/schemas/ReservationOut'
+                type: array
                 title: Response Reservations Api V1 Me Reservations Get
           headers:
             X-Request-ID:
@@ -913,49 +1264,73 @@ paths:
               schema:
                 type: string
         '400':
+          description: Bad Request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Bad Request
           headers:
             X-Request-ID:
               description: Идентификатор запроса
               schema:
                 type: string
         '404':
+          description: Not Found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Not Found
           headers:
             X-Request-ID:
               description: Идентификатор запроса
               schema:
                 type: string
         '409':
+          description: Conflict
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Conflict
           headers:
             X-Request-ID:
               description: Идентификатор запроса
               schema:
                 type: string
         '500':
+          description: Internal Server Error
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Internal Server Error
           headers:
             X-Request-ID:
               description: Идентификатор запроса
               schema:
                 type: string
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+      security:
+      - bearerAuth: []
   /api/v1/loans:
     post:
       summary: Issue
@@ -1022,27 +1397,43 @@ paths:
               description: Идентификатор запроса
               schema:
                 type: string
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+      security:
+      - bearerAuth: []
   /api/v1/me/loans:
     get:
       summary: Loans
       operationId: loans_api_v1_me_loans_get
-      parameters:
-      - name: readerId
-        in: query
-        required: true
-        schema:
-          type: string
-          format: uuid
-          title: Readerid
       responses:
         '200':
           description: Successful Response
           content:
             application/json:
               schema:
-                type: array
                 items:
                   $ref: '#/components/schemas/LoanOut'
+                type: array
                 title: Response Loans Api V1 Me Loans Get
           headers:
             X-Request-ID:
@@ -1050,53 +1441,79 @@ paths:
               schema:
                 type: string
         '400':
+          description: Bad Request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Bad Request
           headers:
             X-Request-ID:
               description: Идентификатор запроса
               schema:
                 type: string
         '404':
+          description: Not Found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Not Found
           headers:
             X-Request-ID:
               description: Идентификатор запроса
               schema:
                 type: string
         '409':
+          description: Conflict
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Conflict
           headers:
             X-Request-ID:
               description: Идентификатор запроса
               schema:
                 type: string
         '500':
+          description: Internal Server Error
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Internal Server Error
           headers:
             X-Request-ID:
               description: Идентификатор запроса
               schema:
                 type: string
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+      security:
+      - bearerAuth: []
   /api/v1/loans/{loanId}/return:
     post:
       summary: Give Back
       operationId: give_back_api_v1_loans__loanId__return_post
+      security:
+      - bearerAuth: []
       parameters:
       - name: loanId
         in: path
@@ -1168,6 +1585,28 @@ paths:
               description: Идентификатор запроса
               schema:
                 type: string
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Forbidden
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
   /api/v1/fines:
     get:
       summary: Fines
@@ -1231,6 +1670,30 @@ paths:
               description: Идентификатор запроса
               schema:
                 type: string
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              description: Идентификатор запроса
+              schema:
+                type: string
+      security:
+      - bearerAuth: []
 components:
   schemas:
     BookOut:
@@ -1533,6 +1996,26 @@ components:
       - returnedAt
       - fineAmount
       title: LoanOut
+    LoginRequest:
+      properties:
+        email:
+          type: string
+          maxLength: 254
+          format: email
+          title: Email
+        password:
+          type: string
+          maxLength: 128
+          minLength: 8
+          format: password
+          title: Password
+          writeOnly: true
+      additionalProperties: false
+      type: object
+      required:
+      - email
+      - password
+      title: LoginRequest
     Name:
       properties:
         name:
@@ -1627,6 +2110,33 @@ components:
       - authors
       - genres
       title: References
+    RegisterRequest:
+      properties:
+        email:
+          type: string
+          maxLength: 254
+          format: email
+          title: Email
+        password:
+          type: string
+          maxLength: 128
+          minLength: 8
+          format: password
+          title: Password
+          writeOnly: true
+        fullName:
+          type: string
+          maxLength: 160
+          minLength: 2
+          pattern: ^\S.*\S$
+          title: Fullname
+      additionalProperties: false
+      type: object
+      required:
+      - email
+      - password
+      - fullName
+      title: RegisterRequest
     ReservationOut:
       properties:
         id:
@@ -1663,10 +2173,6 @@ components:
       title: ReservationOut
     Reserve:
       properties:
-        readerId:
-          type: string
-          format: uuid
-          title: Readerid
         copyId:
           type: string
           format: uuid
@@ -1680,9 +2186,51 @@ components:
       additionalProperties: false
       type: object
       required:
-      - readerId
       - copyId
       title: Reserve
+    Token:
+      properties:
+        accessToken:
+          type: string
+          title: Accesstoken
+        tokenType:
+          type: string
+          title: Tokentype
+          default: Bearer
+        expiresIn:
+          type: integer
+          title: Expiresin
+      type: object
+      required:
+      - accessToken
+      - expiresIn
+      title: Token
+    UserOut:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        email:
+          type: string
+          title: Email
+        fullName:
+          type: string
+          title: Fullname
+        role:
+          type: string
+          title: Role
+        status:
+          type: string
+          title: Status
+      type: object
+      required:
+      - id
+      - email
+      - fullName
+      - role
+      - status
+      title: UserOut
     ValidationError:
       properties:
         loc:
@@ -1709,3 +2257,8 @@ components:
       - msg
       - type
       title: ValidationError
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

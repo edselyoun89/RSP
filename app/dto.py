@@ -2,7 +2,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, SecretStr, Field, model_validator
 from pydantic.alias_generators import to_camel
 
 
@@ -81,7 +81,6 @@ class Page(DTO):
 
 
 class Reserve(Input):
-    reader_id: UUID
     copy_id: UUID
     hours: int = Field(default=48, ge=1, le=8760, strict=True)
 
@@ -120,3 +119,28 @@ class FineOut(DTO):
     status: str
     created_at: datetime
     paid_at: datetime | None
+
+
+class LoginRequest(Input):
+    # Пароль сопоставляем как есть, включая пробелы по краям.
+    model_config = ConfigDict(str_strip_whitespace=False)
+    email: EmailStr = Field(max_length=254)
+    password: SecretStr = Field(min_length=8, max_length=128)
+
+
+class RegisterRequest(LoginRequest):
+    full_name: str = Field(min_length=2, max_length=160, pattern=r"^\S.*\S$")
+
+
+class UserOut(DTO):
+    id: UUID
+    email: str
+    full_name: str
+    role: str
+    status: str
+
+
+class Token(DTO):
+    access_token: str
+    token_type: str = "Bearer"
+    expires_in: int

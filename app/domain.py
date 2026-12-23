@@ -92,3 +92,11 @@ class Card:
     @property
     def total_copies(self):
         return len(self.copies)
+
+
+class ErrUnauthorized(DomainError):
+    pass
+
+
+class ErrForbidden(DomainError):
+    pass

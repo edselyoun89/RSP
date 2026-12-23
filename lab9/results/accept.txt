@@ -1,0 +1,20 @@
+P1 POST /api/v1/auth/register
+  HTTP 201 fields: id, email, fullName, role, status
+P2 POST /api/v1/auth/register
+  HTTP 409 CONFLICT
+P3 POST /api/v1/auth/login
+  HTTP 401 UNAUTHORIZED
+P4 POST /api/v1/auth/login
+  HTTP 200 accessToken received (value omitted)
+P5 GET /api/v1/me/reservations
+  HTTP 401 UNAUTHORIZED
+P6 GET /api/v1/me/reservations
+  HTTP 401 UNAUTHORIZED
+P7 POST /api/v1/books
+  HTTP 403 FORBIDDEN
+P8 POST /api/v1/books
+  HTTP 201 librarian
+P9 GET /api/v1/reservations/9f4d222f-98fb-458f-9f2a-d07dca5edaba
+  HTTP 403 FORBIDDEN
+P9 DELETE /api/v1/reservations/9f4d222f-98fb-458f-9f2a-d07dca5edaba
+  HTTP 403 FORBIDDEN

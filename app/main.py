@@ -10,7 +10,8 @@ from pydantic import BaseModel
 from .controller import router
 from .service import Library
 from .handling import Error, install, customize_schema
-from .config import Settings
+from .config import Settings, TokenSettings
+from .auth import AuthService
 from .repository import Postgres
 from .database import available, connect
 
@@ -28,6 +29,7 @@ def create_app(settings=None):
             api.state.pool = pool
             api.state.store = Postgres(pool)
             api.state.service = Library(api.state.store)
+            api.state.auth = AuthService(api.state.store, TokenSettings.load())
             yield
         finally:
             pool.close()

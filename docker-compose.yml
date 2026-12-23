@@ -34,6 +34,8 @@ services:
     build: .
     environment:
       <<: *settings
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      JWT_TTL: ${JWT_TTL:?set JWT_TTL}
       HTTP_HOST: 0.0.0.0
       HTTP_PORT: "8080"
     ports:

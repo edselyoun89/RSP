@@ -31,3 +31,17 @@ class Settings:
                        dbname=required("DB_NAME"), user=required("DB_USER"),
                        password=required("DB_PASSWORD"), connect_timeout=3)
         return cls(options, number("DB_MAX_CONNS", 64))
+
+
+@dataclass(frozen=True)
+class TokenSettings:
+    secret: str = field(repr=False)
+    ttl: int
+
+    @classmethod
+    def load(cls):
+        load_dotenv(".env")
+        secret = required("JWT_SECRET")
+        if len(secret.encode()) < 32:
+            raise ValueError("JWT_SECRET must be at least 32 bytes")
+        return cls(secret, number("JWT_TTL", 86400))

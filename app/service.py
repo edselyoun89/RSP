@@ -1,7 +1,7 @@
 """Сценарии библиотеки. Время и хранилище передаются при создании сервиса."""
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
-from .domain import ErrConflict, ErrInvalidInput
+from .domain import ErrConflict, ErrInvalidInput, ErrForbidden
 from .ports import Store
 
 
@@ -62,10 +62,12 @@ class Library:
             r.reservations.expire(now)
             return r.reservations.create(reader, copy, now, now + timedelta(hours=hours))
 
-    def reservation(self, key, cancel=False):
+    def reservation(self, key, actor, cancel=False):
         with self.store.transaction() as r:
             r.reservations.expire(self.clock())
             item = r.reservations.get_by_id(key)
+            if actor.role != "librarian" and item.reader_id != actor.id:
+                raise ErrForbidden("Это бронь другого читателя")
             if cancel:
                 if item.status != "active":
                     raise ErrConflict("Бронь уже закрыта")
