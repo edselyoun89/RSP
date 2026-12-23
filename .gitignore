@@ -27,3 +27,12 @@ Thumbs.db
 
 # Runtime logs
 *.log
+
+# Isolated test tools, never part of the project
+.runtime/
+
+# Материалы для устной защиты и временные файлы Word
+Защита*.txt
+защита*.txt
+~$*
+*Фамилия_Группа.*

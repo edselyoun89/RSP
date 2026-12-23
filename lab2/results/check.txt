@@ -1,0 +1,5 @@
+$ python -m openapi_spec_validator lab2/openapi.yaml
+lab2/openapi.yaml: OK
+OpenAPI 3.0.3
+Paths: 12
+Operations: 13

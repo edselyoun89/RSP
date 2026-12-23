@@ -1,0 +1,11 @@
+$ docker build -f lab4/Dockerfile -t rsp-library-api:lab4 .
+rsp-library-api:lab4  178MB
+$ docker inspect  (user, health)
+appuser  healthy
+$ curl -s http://127.0.0.1:8084/api/v1/health | jq .
+{
+  "status": "pass",
+  "app_name": "Library API",
+  "version": "1.0.0",
+  "environment": "container"
+}

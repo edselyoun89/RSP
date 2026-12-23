@@ -1,0 +1,16 @@
+library_schema.sql / PostgreSQL 16.16
+Tables: 10
+authors
+book_authors
+book_copies
+book_genres
+books
+fines
+genres
+loans
+reservations
+users
+Partial unique indexes:
+uq_active_loan_per_copy
+uq_active_reservation_per_copy
+ROLLBACK

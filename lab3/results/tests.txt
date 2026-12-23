@@ -1,0 +1,22 @@
+$ python -m unittest discover -s tests -v
+test_http_endpoint_returns_json (test_health.HealthTestCase.test_http_endpoint_returns_json) ... ok
+test_service_returns_domain_status (test_health.HealthTestCase.test_service_returns_domain_status) ... ok
+test_settings_are_loaded_from_dotenv (test_health.HealthTestCase.test_settings_are_loaded_from_dotenv) ... ok
+----------------------------------------------------------------------
+Ran 3 tests in 0.523s
+OK
+[http] 127.0.0.1 - "GET /api/v1/health HTTP/1.1" 200 -
+GET /health  HTTP 200
+{
+  "status": "pass",
+  "app_name": "Library API",
+  "version": "1.0.0",
+  "environment": "development"
+}
+GET /api/v1/health  HTTP 200
+{
+  "status": "pass",
+  "app_name": "Library API",
+  "version": "1.0.0",
+  "environment": "development"
+}

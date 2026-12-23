@@ -1,74 +1,29 @@
-# Лабораторная работа №4 — контейнеризация Library API
+# Лабораторная работа №4
 
-## Результат
+## Запуск приложения в Docker
 
-ЛР4 продолжает проект из ЛР1–ЛР3. Уже реализованный Python-каркас из `lab3/` упаковывается в Docker-образ и запускается как изолированный контейнер.
+Вариант №18. Электронная библиотека и каталог книг.
 
-Файлы реализации находятся в корне проекта:
+В контейнере работает сервер из ЛР3. Для сборки нужен Docker с контекстом в корне RSP. Порт 8084 позволяет запускать этот пример одновременно с итоговой версией.
 
-- [Dockerfile](../Dockerfile) — production-образ Python 3.12 Slim;
-- [.dockerignore](../.dockerignore) — минимальный build context;
-- [app/main.py](../lab3/app/main.py) — точка входа приложения;
-- [ARCHITECTURE.md](./ARCHITECTURE.md) — описание решения и ответы на контрольные вопросы.
+[Описание работы](ARCHITECTURE.md) | [Отчёт Word](ЛР4_Теличко_Никита_Николаевич_И-1-23.docx) | [Отчёт PDF](ЛР4_Теличко_Никита_Николаевич_И-1-23.pdf) | [Результаты](results/)
 
-## Сборка
+## Сборка и запуск
 
-Из корня репозитория `RSP`:
+[Dockerfile](Dockerfile) копирует папку [lab3/app](../lab3/app/) и запускает сервер от имени appuser. Файл [Dockerfile.dockerignore](Dockerfile.dockerignore) исключает служебные папки и настройки.
 
-```powershell
-docker build -t rsp-library-api:lab4 .
-docker images rsp-library-api
-```
-
-`.dockerignore` исключает Git-историю, локальный `.env`, тесты, скриншоты лабораторных и кэши Python. В образ копируется только каталог `lab3/app`.
-
-## Запуск
+Из корня репозитория выполните
 
 ```powershell
-docker run --name rsp-library-container -d `
-  -p 8080:8080 `
-  -e APP_NAME="Library API" `
-  -e APP_VERSION="1.0.0" `
-  -e APP_ENV="container" `
-  -e HTTP_PORT="8080" `
-  rsp-library-api:lab4
+docker build -f lab4/Dockerfile -t rsp-library-api:lab4 .
+docker run -d --name rsp-lab4 -p 127.0.0.1:8084:8080 rsp-library-api:lab4
 ```
-
-`HTTP_HOST=0.0.0.0` задан в Dockerfile, поэтому приложение принимает соединения через опубликованный порт контейнера. Конфигурация передаётся через `-e`, а секреты не копируются в образ.
 
 ## Проверка
 
 ```powershell
-curl.exe http://127.0.0.1:8080/api/v1/health
-docker ps
-docker inspect --format='{{json .State.Health}}' rsp-library-container
-docker logs rsp-library-container
+curl.exe http://127.0.0.1:8084/api/v1/health
+docker inspect --format='{{.State.Health.Status}}' rsp-lab4
 ```
 
-Ожидаемый ответ:
-
-```json
-{
-  "status": "pass",
-  "app_name": "Library API",
-  "version": "1.0.0",
-  "environment": "container"
-}
-```
-
-После демонстрации контейнер останавливается и удаляется:
-
-```powershell
-docker stop rsp-library-container
-docker rm rsp-library-container
-```
-
-## Git
-
-Работа выполняется в ветке `lab4-docker` от актуального `main` и после проверки отправляется в GitHub:
-
-```powershell
-git add Dockerfile .dockerignore lab4 README.md
-git commit -m "feat(lab4): containerize library API"
-git push -u origin lab4-docker
-```
+После первой проверки Docker ожидается состояние healthy. Остановить и удалить учебный контейнер можно командами `docker stop rsp-lab4` и `docker rm rsp-lab4`.
